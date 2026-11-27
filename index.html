@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pragati Nigam — Computer Science student building web applications and AI-based projects.">
+  <title>Pragati Nigam | Portfolio</title>
+  <style>
+    :root {
+      --ink:#202331; --muted:#687083; --paper:#faf9f6; --white:#fff;
+      --line:#e8e5df; --violet:#6554a4; --violet-soft:#eeeaf8;
+      --mint:#dcefe8; --shadow:0 18px 45px rgba(38,35,54,.08);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    a:hover{color:var(--violet)}
+    .container{width:min(1080px,calc(100% - 44px));margin:auto}
+    header{position:sticky;top:0;z-index:5;background:rgba(250,249,246,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{font-family:Georgia,serif;font-size:1.25rem;font-weight:bold;letter-spacing:.02em}
+    .logo span{color:var(--violet)}
+    .nav{display:flex;gap:25px;color:var(--muted);font-size:.91rem}
+    .hero{padding:76px 0 70px;display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+    .kicker{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);font-weight:700}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3rem,6vw,5rem);line-height:1.04;letter-spacing:-.045em;font-weight:500;margin:16px 0 20px}
+    h1 em{font-style:italic;color:var(--violet)}
+    .lead{font-size:1.08rem;color:var(--muted);max-width:610px}
+    .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+    .button{display:inline-block;padding:11px 18px;border:1px solid var(--ink);border-radius:4px;font-size:.92rem;font-weight:650}
+    .button.dark{background:var(--ink);color:white}
+    .button.light{border-color:var(--line);background:white}
+    .portrait-wrap{position:relative;max-width:360px;margin-left:auto}
+    .portrait-wrap:before{content:"";position:absolute;inset:18px -17px -17px 18px;background:var(--mint);border-radius:48% 48% 8px 8px;z-index:0}
+    .portrait{position:relative;z-index:1;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:48% 48% 8px 8px;display:block;box-shadow:var(--shadow)}
+    .photo-note{position:absolute;z-index:2;bottom:18px;left:-25px;background:white;padding:10px 15px;border:1px solid var(--line);font-family:Georgia,serif;font-style:italic;box-shadow:var(--shadow)}
+    section{padding:52px 0}
+    .section-top{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+    .eyebrow{color:var(--violet);font-size:.74rem;text-transform:uppercase;letter-spacing:.15em;font-weight:700}
+    h2{font-family:Georgia,"Times New Roman",serif;font-size:2.2rem;line-height:1.15;font-weight:500;margin:5px 0 0}
+    .sub{color:var(--muted);max-width:520px;margin:0}
+    .about{background:white;border:1px solid var(--line);padding:27px 30px;border-radius:8px;max-width:850px}
+    .about p{margin:0 0 12px;color:var(--muted)}
+    .about p:last-child{margin:0}
+    .skills{display:flex;flex-wrap:wrap;gap:9px}
+    .skill{padding:8px 13px;background:white;border:1px solid var(--line);border-radius:3px;font-size:.9rem}
+    .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+    .project{background:white;border:1px solid var(--line);padding:23px 24px;border-radius:7px;display:flex;flex-direction:column;min-height:255px}
+    .project .number{font-family:Georgia,serif;color:#9a91b8;font-size:.9rem}
+    .project h3{font-family:Georgia,serif;font-size:1.45rem;font-weight:500;margin:8px 0}
+    .project p{color:var(--muted);font-size:.94rem;margin:0 0 13px}
+    .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:10px}
+    .tag{font-size:.76rem;color:#54477e;background:var(--violet-soft);padding:4px 9px;border-radius:3px}
+    .repo{display:inline-block;color:var(--violet);font-weight:700;font-size:.88rem;margin-top:16px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .info{background:white;border:1px solid var(--line);padding:23px;border-radius:7px}
+    .info .date{font-size:.78rem;color:var(--violet);font-weight:700;letter-spacing:.04em}
+    .info h3{font-family:Georgia,serif;font-weight:500;font-size:1.3rem;margin:7px 0}
+    .info p{color:var(--muted);margin:0}
+    .contact-panel{background:#242333;color:white;padding:34px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .contact-panel h2{color:white}
+    .contact-panel p{color:#c9c7d2;margin-bottom:0}
+    .contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}
+    .contact-links a{font-size:.88rem;color:#e7e2ff;border-bottom:1px solid #8175b4}
+    footer{padding:27px 0 35px;color:var(--muted);font-size:.84rem;text-align:center}
+    @media(max-width:760px){
+      .hero{grid-template-columns:1fr;gap:38px;padding-top:55px}
+      .portrait-wrap{width:min(78%,330px);margin:0 auto}
+      .projects,.two-col{grid-template-columns:1fr}
+      .section-top{display:block}.sub{margin-top:9px}
+      .contact-panel{display:block}
+    }
+    @media(max-width:520px){
+      .container{width:calc(100% - 30px)}
+      nav{height:auto;min-height:65px;align-items:flex-start;flex-direction:column;padding:13px 0}
+      .nav{gap:14px;flex-wrap:wrap;font-size:.82rem}
+      h1{font-size:3.2rem}
+      section{padding:40px 0}
+      .photo-note{left:-10px}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="container">
+    <a class="logo" href="#top">Pragati<span>.</span></a>
+    <div class="nav">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">My journey</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="container hero">
+    <div>
+      <div class="kicker">Computer Science · Class of 2027</div>
+      <h1>Hello, I'm<br><em>Pragati Nigam.</em></h1>
+      <p class="lead">A computer science student who enjoys turning ideas into useful applications. I work across web development and AI-based projects, learning something new with every build.</p>
+      <div class="buttons">
+        <a class="button dark" href="#projects">Explore my work</a>
+        <a class="button light" href="mailto:pragatin1412@gmail.com">Say hello</a>
+      </div>
+    </div>
+    <div class="portrait-wrap">
+      <img class="portrait" src="assets/pragati-profile.jpg" alt="Portrait of Pragati Nigam">
+      <div class="photo-note">A little about me, in code &amp; creativity.</div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-top"><div><div class="eyebrow">A quick introduction</div><h2>About me</h2></div></div>
+      <div class="about">
+        <p>I'm pursuing a B.Tech in Computer Science at Galgotias University, graduating in 2027. I enjoy building practical web applications, working with databases, and exploring how AI and computer vision can solve real problems.</p>
+        <p>My projects have given me the chance to work with tools such as React, JavaScript, Python, Flask, FastAPI, and SQL. I'm still learning, experimenting, and improving with each project, and I'm looking forward to starting my career in software development.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-top"><div><div class="eyebrow">Tools I use</div><h2>Skills</h2></div><p class="sub">Technologies I've used in my projects and learning.</p></div>
+      <div class="skills">
+        <span class="skill">Python</span><span class="skill">Java</span><span class="skill">JavaScript</span><span class="skill">TypeScript</span>
+        <span class="skill">React.js</span><span class="skill">Node.js</span><span class="skill">Express.js</span><span class="skill">Flask</span>
+        <span class="skill">FastAPI</span><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">MySQL</span>
+        <span class="skill">SQLite</span><span class="skill">SQL</span><span class="skill">OpenCV</span><span class="skill">YOLO</span>
+        <span class="skill">ByteTrack</span><span class="skill">OOP</span><span class="skill">DBMS</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-top"><div><div class="eyebrow">Selected work</div><h2>Projects</h2></div><p class="sub">A few things I've been building and learning from.</p></div>
+      <div class="projects">
+        <article class="project">
+          <div class="number">01 / Web application</div><h3>Newtonite Ops</h3>
+          <p>A full-stack application for creating, assigning, tracking, and managing operational tasks across teams. Includes role-based access, approval workflows, search, filters, and task history.</p>
+          <div class="tags"><span class="tag">React.js</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">SQLite</span></div>
+          <a class="repo" href="https://github.com/pragatinigam-creator/Newtonite-Software-Engineering-Challenge" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+        <article class="project">
+          <div class="number">02 / Computer vision</div><h3>SafeExit-AI</h3>
+          <p>An AI-assisted prototype that detects and tracks obstacles in evacuation corridors, then classifies routes as CLEAR, PARTIAL, or BLOCKED.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">YOLO11n</span><span class="tag">ByteTrack</span><span class="tag">FastAPI</span></div>
+        </article>
+        <article class="project">
+          <div class="number">03 / Resume analysis</div><h3>ATS-FitScan</h3>
+          <p>A Flask web application that extracts resume information, compares skills with a job description, and provides an ATS score with improvement suggestions.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <a class="repo" href="https://github.com/pragatinigam-creator/ATS-FitScan" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+        <article class="project">
+          <div class="number">04 / Java web application</div><h3>MeTime – Movie Recommendations</h3>
+          <p>A mood-based movie recommendation application with user accounts, watchlists, ratings, and AJAX-based search.</p>
+          <div class="tags"><span class="tag">Java</span><span class="tag">Servlets/JSP</span><span class="tag">JDBC</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div>
+          <a class="repo" href="https://github.com/pragatinigam-creator/Movie-recommendation-MeTime-" target="_blank" rel="noopener">View repository ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <div class="container">
+      <div class="section-top"><div><div class="eyebrow">Where I've been learning</div><h2>My journey</h2></div></div>
+      <div class="two-col">
+        <div class="info"><div class="date">JANUARY – MARCH 2026</div><h3>Artificial Intelligence Intern · Infosys Springboard</h3><p>Worked on a facial emotion detection project using Python and CNN to classify more than five emotional states.</p></div>
+        <div class="info"><div class="date">2023 – 2027</div><h3>B.Tech Computer Science · Galgotias University</h3><p>Currently pursuing my undergraduate degree in Computer Science. CGPA: 8.0/10.</p></div>
+        <div class="info"><div class="date">CAMPUS INVOLVEMENT</div><h3>Campus Ambassador</h3><p>Represented the university and supported student engagement activities.</p></div>
+        <div class="info"><div class="date">CAMPUS INVOLVEMENT</div><h3>Placement Coordinator</h3><p>Helped coordinate communication between students and the placement team.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-panel">
+        <div><div class="eyebrow" style="color:#c8bfff">Have an opportunity or an idea?</div><h2>Let's connect.</h2><p>I'd be happy to hear from you.</p>
+          <div class="contact-links">
+            <a href="mailto:pragatin1412@gmail.com">Email</a>
+            <a href="https://linkedin.com/in/pragatinigam14" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/pragatinigam-creator" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://codolio.com/profile/pragati_14" target="_blank" rel="noopener">Codolio</a>
+          </div>
+        </div>
+        <a class="button" style="background:white;color:#242333;border-color:white;white-space:nowrap" href="mailto:pragatin1412@gmail.com">Email me ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container">Made by Pragati Nigam · <span id="year"></span></div></footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
